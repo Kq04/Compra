@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json"><title>Mi Compra</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#20252b;--muted:#707984;--line:#e6e9ed;--green:#16834a;--red:#a55b17}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:14px 16px calc(12px + env(safe-area-inset-top));z-index:3}
+h1{font-size:23px;margin:0;font-weight:750}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+nav{display:flex;gap:8px;padding:12px 12px 4px;overflow:auto}
+nav button,.btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 13px;font-weight:650;color:var(--ink);white-space:nowrap}
+nav button.active,.primary{background:#20252b;color:white;border-color:#20252b}
+main{padding:12px;max-width:760px;margin:auto}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+h2{font-size:17px;margin:0 0 12px}.section{margin:16px 0 7px;font-size:13px;font-weight:750;color:#59616b;text-transform:uppercase;letter-spacing:.04em}
+.item{display:flex;align-items:center;gap:9px;padding:10px 8px;border-radius:9px;border-bottom:1px solid #f0f1f3}
+.item:nth-child(even){background:#f4f5f6}.name{flex:1;min-width:0}.tag{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.qty{width:52px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:7px;background:white}
+.small{border:0;background:transparent;padding:7px;color:#59616b;font-size:18px}.danger{color:#b33}.healthy{font-size:15px}.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row input,.row select,input[type=text],input[type=number]{min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:white}
+.row input[type=text]{flex:1}.full{width:100%}.storehead{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-weight:750}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+.pricegrid{overflow:auto}table{border-collapse:collapse;min-width:560px;width:100%;font-size:12px}th,td{text-align:right;padding:9px 7px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:inherit}tbody tr:nth-child(even){background:#f0f2f3}td.best{color:var(--green);font-weight:800}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:12px}
+.hidden{display:none!important}.hint{background:#f1f5f2;padding:10px;border-radius:10px;font-size:12px;color:#3e604b}
+</style></head>
+<body>
+<header><h1>🛒 Mi Compra</h1><div class="sub">Tu compra, tus listas y tus precios</div></header>
+<nav id="tabs">
+<button class="active" data-tab="day">Lista del día</button><button data-tab="bases">Listas base</button><button data-tab="prices">Precios</button><button data-tab="tickets">Tickets</button>
+</nav>
+<main>
+<section id="day">
+<div class="panel"><div class="row" style="justify-content:space-between"><h2>Lista del día</h2><button class="btn" id="newDay">Empezar de nuevo</button></div>
+<div class="row"><select id="storeSelect"></select><button class="btn primary" id="addBase">Añadir lista base</button></div>
+<div class="row" style="margin-top:9px"><input id="dayName" type="text" placeholder="Añadir producto a la compra"><input id="dayQty" type=number min=1 value=1 style="width:65px"><button class="btn" id="addDay">Añadir</button></div>
+<div id="dayList"></div></div></section>
+<section id="bases" class="hidden"><div class="panel"><h2>Listas base</h2><div class="row"><select id="baseStore"></select><button class="btn" id="addStore">+ Supermercado</button></div><div class="muted" style="margin:9px 0">Los seis supermercados iniciales son fijos. En esta versión puedes editar las listas desde este iPhone.</div><div id="baseList"></div><div class="row" style="margin-top:12px"><input id="baseName" type=text placeholder="Nuevo producto"><input id="baseQty" type=number min=1 value=1 style="width:65px"><button class="btn" id="addBaseProduct">Añadir</button></div></div></section>
+<section id="prices" class="hidden"><div class="panel"><h2>Comparativa de precios</h2><div class="muted">Se completa con precios introducidos al registrar tickets. El precio más barato aparece en verde.</div><div class="pricegrid" id="priceTable" style="margin-top:10px"></div></div></section>
+<section id="tickets" class="hidden"><div class="panel"><h2>Tickets</h2><p class="muted">Primera versión: puedes adjuntar una foto del ticket para conservarla. El reconocimiento automático y la sincronización entre iPhones se añadirán en la siguiente fase.</p><label class="btn" for="ticketFile">📷 Añadir foto del ticket</label><input id="ticketFile" type=file accept="image/*" capture="environment" class="hidden"><div id="ticketList"></div></div></section>
+<footer>Versión inicial · Los datos se guardan en este navegador de este iPhone.</footer>
+</main>
+<script>
+const fixed=["Mercadona","Alcampo","Lidl","Ametller","Aldi","Otros"];
+const merc=[
+["Fruta",["Plátano","Manzana","Kiwi","Lima"]],
+["Verdura y hortalizas",["Patata","Cebolla","Ajo","Tomate","Cherry negros","Ensalada","Aguacate","Zanahoria","Calabacín"]],
+["Refrigerados y bebidas",["Olivas","Cerveza","Vichy","Huevina","Salmón","Anchoas"]],
+["Congelados",["Salmón","Bacalao","Espinacas","Brócoli","Edamame","Ajos","Cebollas congeladas","Frutos rojos"]],
+["Conservas y otros",["Pasas","Piña lata","Verdura bote","Pepinillos","Tomate lata","Aceite oliva","Aceite girasol","Pan rallado","Panko","Atún","Caballa","Sardinas","Banderillas"]],
+["Pan",["Pan integral"]],
+["Frutos secos y semillas",["Nueces","Almendras","Pistachos","Cacahuetes","Pipas","Pipas calabaza","Chía"]],
+["Arroces y legumbres",["Bote micro quinoa","Bote micro arroz integral","Arroz","Quinoa","Lentejas","Garbanzos","Judiones"]],
+["Quesos y lácteos",["Cottage","Mozzarella","Mató","Queso Gouda Curado","Queso fundir"]],
+["Desayuno y otros",["Huevos","Wasa","Caramelos 0,0","Café","Té","Mantequilla de maní","Yogur griego","Leche desnatada + proteínas","Copos avena","Jamón"]],
+["Carnicería",["Pollo","Conejo","Carne picada"]],
+["Limpieza e higiene",["Servilletas","Rollo papel cocina","Papel WC","Bolsas basura 30 l","Papel film","Papel aluminio","Papel horno","Bolas olor WC","Spray olor WC","Pasta de dientes","Cepillos de dientes","Gel ducha"]]
+];
+const unhealthy=["Olivas","Cerveza","Pan rallado","Panko","Cacahuetes","Pipas","Queso Gouda Curado","Queso fundir"];
+const cleaning=merc[11][1];
+let data=JSON.parse(localStorage.getItem("miCompraV1")||"null");
+if(!data){data={stores:fixed.map(n=>({name:n,locked:true,groups:n==="Mercadona"?merc.map(([g,ps])=>({name:g,items:ps.map(p=>({name:p,qty:1,price:null}))})):[]})),day:[],tickets:[]};}
+const save=()=>localStorage.setItem("miCompraV1",JSON.stringify(data));
+const $=id=>document.getElementById(id);
+function storesOptions(el){el.innerHTML=data.stores.map((s,i)=>`<option value="${i}">${esc(s.name)}</option>`).join("")}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function flatBase(si){return data.stores[si].groups.flatMap(g=>g.items.map(x=>({...x,group:g.name,store:data.stores[si].name})))}
+function renderDay(){let html="";let by={};data.day.forEach((x,i)=>(by[x.store]??=[]).push({...x,i}));Object.entries(by).forEach(([s,items])=>{html+=`<div class="storehead">${esc(s)} <span class="muted">${items.length} productos</span></div>`;items.forEach(x=>{html+=`<div class="item"><span class="healthy">${x.kind==="clean"?"🧴":unhealthy.includes(x.name)?"⚠️":"♥️"}</span><span class="name">${esc(x.name)}<span class="tag">${esc(x.group||"Añadido manualmente")}</span></span><input class="qty" type=number min=1 value="${x.qty}" onchange="qtyDay(${x.i},this.value)"><button class=small onclick="moveDay(${x.i},-1)">↑</button><button class=small onclick="moveDay(${x.i},1)">↓</button><button class="small danger" onclick="removeDay(${x.i})">×</button></div>`})});$("dayList").innerHTML=html||'<div class="empty">Tu lista está vacía. Añade productos o incorpora una lista base.</div>'}
+function renderBase(){storesOptions($("baseStore"));let si=+$("baseStore").value||0;let s=data.stores[si];$("baseList").innerHTML=s.groups.map((g,gi)=>`<div class=section>${esc(g.name)}</div>`+g.items.map((x,ii)=>`<div class=item><span>${cleaning.includes(x.name)?"🧴":unhealthy.includes(x.name)?"⚠️":"♥️"}</span><span class=name>${esc(x.name)}<span class=tag>Último precio: ${x.price==null?"—":Number(x.price).toFixed(2)+" €"}</span></span><input class=qty type=number min=1 value="${x.qty}" onchange="qtyBase(${si},${gi},${ii},this.value)"><button class=small onclick="moveBase(${si},${gi},${ii},-1)">↑</button><button class=small onclick="moveBase(${si},${gi},${ii},1)">↓</button><button class="small danger" onclick="deleteBase(${si},${gi},${ii})">×</button></div>`).join("")).join("")||'<div class=empty>Esta lista aún no tiene productos.</div>'}
+function renderPrices(){let names=[...new Set(data.stores.flatMap(s=>flatBase(data.stores.indexOf(s)).map(x=>x.name)))];let html='<table><thead><tr><th>Producto</th>'+data.stores.map(s=>`<th>${esc(s.name)}</th>`).join("")+'</tr></thead><tbody>';names.forEach(n=>{let vals=data.stores.map(s=>{let p=flatBase(data.stores.indexOf(s)).find(x=>x.name===n)?.price;return p==null?null:Number(p)});let valid=vals.filter(v=>v!=null),min=valid.length?Math.min(...valid):null;html+=`<tr><td>${esc(n)}</td>`+vals.map(v=>`<td class="${v!=null&&v===min?'best':''}">${v==null?"—":v.toFixed(2)+" €"}</td>`).join("")+'</tr>'});$("priceTable").innerHTML=html+'</tbody></table>'}
+function renderTickets(){$("ticketList").innerHTML=data.tickets.map(t=>`<div class=item>🧾 <span class=name>${esc(t.name)}</span><button class=small danger onclick="delTicket(${t.id})">×</button></div>`).join("")}
+function render(){storesOptions($("storeSelect"));storesOptions($("baseStore"));renderDay();renderBase();renderPrices();renderTickets();save()}
+window.qtyDay=(i,v)=>{data.day[i].qty=Math.max(1,+v||1);save()};
+window.removeDay=i=>{data.day.splice(i,1);render()};
+window.moveDay=(i,d)=>{let j=i+d;if(j>=0&&j<data.day.length){[data.day[i],data.day[j]]=[data.day[j],data.day[i]];render()}};
+window.qtyBase=(s,g,i,v)=>{data.stores[s].groups[g].items[i].qty=Math.max(1,+v||1);render()};
+window.moveBase=(s,g,i,d)=>{let a=data.stores[s].groups[g].items,j=i+d;if(j>=0&&j<a.length){[a[i],a[j]]=[a[j],a[i]];render()}};
+window.deleteBase=(s,g,i)=>{if(confirm("¿Eliminar este producto de la lista base?")){data.stores[s].groups[g].items.splice(i,1);render()}};
+window.delTicket=id=>{data.tickets=data.tickets.filter(t=>t.id!==id);render()};
+$("tabs").addEventListener("click",e=>{let b=e.target.closest("button[data-tab]");if(!b)return;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));["day","bases","prices","tickets"].forEach(x=>$(x).classList.toggle("hidden",x!==b.dataset.tab));});
+$("baseStore").onchange=renderBase;
+$("addBase").onclick=()=>{let si=+$("storeSelect").value;let s=data.stores[si];let all=flatBase(si);let preview=all.map(x=>x.name).join("\n");if(!all.length){alert("Esta lista base está vacía.");return}if(!confirm("Se añadirán "+all.length+" productos de "+s.name+".\n\nPuedes quitarlos después de incorporarlos.\n\n¿Continuar?"))return;all.forEach(x=>data.day.push({name:x.name,qty:x.qty,store:s.name,group:x.group}));render()};
+$("addDay").onclick=()=>{let n=$("dayName").value.trim();if(!n)return;let si=+$("storeSelect").value;data.day.push({name:n,qty:Math.max(1,+$("dayQty").value||1),store:data.stores[si].name,group:"Añadido manualmente"});$("dayName").value="";render()};
+$("newDay").onclick=()=>{if(confirm("¿Eliminar toda la Lista del día y empezar de nuevo?")){data.day=[];render()}};
+$("addBaseProduct").onclick=()=>{let n=$("baseName").value.trim();if(!n)return;let si=+$("baseStore").value;let s=data.stores[si];if(!s.groups.length)s.groups.push({name:"Otros",items:[]});s.groups[s.groups.length-1].items.push({name:n,qty:Math.max(1,+$("baseQty").value||1),price:null});$("baseName").value="";render()};
+$("addStore").onclick=()=>{let n=prompt("Nombre del nuevo supermercado:");if(!n||data.stores.some(s=>s.name.toLowerCase()===n.trim().toLowerCase()))return;data.stores.push({name:n.trim(),locked:false,groups:[{name:"Otros",items:[]}]});render();$("baseStore").value=data.stores.length-1;renderBase()};
+$("ticketFile").onchange=e=>{let f=e.target.files[0];if(!f)return;data.tickets.push({id:Date.now(),name:f.name+" (foto seleccionada)"});render();alert("Ticket añadido a la lista de archivos pendientes. El reconocimiento de precios se incorporará en una siguiente versión.")};
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");</script></body></html>
