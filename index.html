@@ -5,28 +5,27 @@
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json"><title>Mi Compra</title>
 <style>
-:root{--bg:#f7f8fa;--card:#fff;--ink:#20252b;--muted:#707984;--line:#e6e9ed;--green:#16834a;--red:#a55b17}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:14px 16px calc(12px + env(safe-area-inset-top));z-index:3}
-h1{font-size:23px;margin:0;font-weight:750}.sub{color:var(--muted);font-size:12px;margin-top:3px}
-nav{display:flex;gap:8px;padding:12px 12px 4px;overflow:auto}
-nav button,.btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 13px;font-weight:650;color:var(--ink);white-space:nowrap}
+:root{--bg:#f7f8fa;--card:#fff;--ink:#20252b;--muted:#707984;--line:#e6e9ed;--green:#16834a;--red:#e58b91}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 14px calc(10px + env(safe-area-inset-top));z-index:3}
+h1{font-size:22px;margin:0;font-weight:750}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:9px 10px 3px;max-width:760px;margin:auto}
+nav button,.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 7px;font-weight:650;color:var(--ink);font-size:13px;white-space:normal;min-width:0}
 nav button.active,.primary{background:#20252b;color:white;border-color:#20252b}
-main{padding:12px;max-width:760px;margin:auto}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-h2{font-size:17px;margin:0 0 12px}.section{margin:16px 0 7px;font-size:13px;font-weight:750;color:#59616b;text-transform:uppercase;letter-spacing:.04em}
-.item{display:flex;align-items:center;gap:7px;padding:5px 6px;border-radius:7px;border-bottom:1px solid #f0f1f3;font-size:13px;min-height:34px}
-.item:nth-child(even){background:#f4f5f6}.name{flex:1;min-width:0}.tag{font-size:11px;color:var(--muted);display:block;margin-top:2px}
-.qty{width:48px;text-align:center;border:1px solid var(--line);border-radius:7px;padding:4px;background:white;font-size:13px}
-.small{border:0;background:transparent;padding:4px;color:#59616b;font-size:16px}.danger{color:#b33}.healthy{font-size:14px;color:#91cf98}.item .icon{width:20px;text-align:center;flex:none}.muted{color:var(--muted);font-size:13px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row input,.row select,input[type=text],input[type=number]{min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:white}
-.row input[type=text]{flex:1}.row select{flex:1;min-width:0;font-size:13px;padding:8px}.formrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.formrow>*{min-width:0;flex:1}.formrow input,.formrow select{border:1px solid var(--line);border-radius:8px;padding:8px;font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff}.formrow button{flex:0 0 auto}.full{width:100%}.storehead{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-weight:750}
+main{padding:10px;max-width:760px;margin:auto}.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:10px}
+h2{font-size:17px;margin:0 0 10px}.section{margin:13px 0 6px;font-size:12px;font-weight:750;color:#59616b;text-transform:uppercase;letter-spacing:.03em}
+.item{display:flex;align-items:center;gap:7px;padding:7px 5px;border-radius:7px;border-bottom:1px solid #f0f1f3;font-size:13px;min-height:38px}
+.day-item{font-size:17px;min-height:47px;padding:8px 5px}.name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tag{font-size:11px;color:var(--muted);display:inline-block;margin-left:6px;vertical-align:baseline;white-space:nowrap}.qty{width:44px;text-align:center;border:1px solid var(--line);border-radius:7px;padding:5px 2px;background:white;font-size:13px;flex:none}
+.small{border:0;background:transparent;padding:4px;color:#59616b;font-size:16px;flex:none}.danger{color:#b33}.healthy{font-size:15px;color:#a6d9a8}.item .icon{width:21px;text-align:center;flex:none}.item .icon.alert{font-size:13px;filter:hue-rotate(300deg) saturate(.8)}.muted{color:var(--muted);font-size:12px}
+.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.row input,.row select,input[type=text],input[type=number]{min-width:0;border:1px solid var(--line);border-radius:9px;padding:9px;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:white}
+.row input[type=text]{flex:1}.row select{flex:1;min-width:0;font-size:13px;padding:8px}.formbox{border:1px solid var(--line);background:#fafbfc;border-radius:11px;padding:9px;margin:9px 0 10px}.formtitle{font-size:12px;font-weight:700;color:#59616b;margin:0 0 6px}.formrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}.formrow>*{min-width:0;flex:1}.formrow input,.formrow select{border:1px solid var(--line);border-radius:8px;padding:8px;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff}.formrow input[type=text]{flex:1 1 48%;max-width:52%}.formrow select{flex:1 1 30%;font-size:13px}.formrow button{flex:0 0 auto}.full{width:100%}.storehead{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-weight:750}
 .empty{padding:22px;text-align:center;color:var(--muted)}
-.pricegrid{overflow:auto}table{border-collapse:collapse;min-width:560px;width:100%;font-size:12px}th,td{text-align:right;padding:9px 7px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:inherit}tbody tr:nth-child(even){background:#f0f2f3}td.best{color:var(--green);font-weight:800}
-footer{color:var(--muted);font-size:11px;text-align:center;padding:12px}
-.hidden{display:none!important}.hint{background:#f1f5f2;padding:10px;border-radius:10px;font-size:12px;color:#3e604b}
+.pricegrid{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}table{border-collapse:separate;border-spacing:0;min-width:100%;width:max-content;font-size:12px}th,td{text-align:right;padding:7px 5px;border-bottom:1px solid var(--line);white-space:nowrap;min-width:76px;background:#fff}th:first-child,td:first-child{text-align:left;position:sticky;left:0;z-index:2;background:#fff;min-width:112px;max-width:112px;width:112px;overflow:hidden;text-overflow:ellipsis}thead th{position:sticky;top:0;z-index:3;background:#f7f8fa}thead th:first-child{z-index:4}tbody tr:nth-child(even) td{background:#f0f2f3}tbody tr:nth-child(even) td:first-child{background:#f0f2f3}td.best{color:var(--green);font-weight:800}td input{width:68px;border:1px solid #e3e6e9;border-radius:6px;padding:5px 3px;text-align:right;font:12px inherit;background:transparent}
+.store-logo{font-size:16px;margin-right:3px}.price-note{font-size:12px;color:var(--muted);line-height:1.4;margin:-2px 0 8px}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:12px}.hidden{display:none!important}.hint{background:#f1f5f2;padding:10px;border-radius:10px;font-size:12px;color:#3e604b}
 </style></head>
 <body>
-<header><h1>🛒 Mi Compra</h1><div class="sub">Tu compra, tus listas y tus precios</div></header>
+<header><h1>🛒 Mi Compra</h1><div class="sub" id="lastUpdated">Última actualización</div></header>
 <nav id="tabs">
 <button class="active" data-tab="day">Lista del día</button><button data-tab="bases">Listas base</button><button data-tab="prices">Precios</button><button data-tab="tickets">Tickets</button>
 </nav>
@@ -34,15 +33,16 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:12px}
 <section id="day">
 <div class="panel"><div class="row" style="justify-content:space-between"><h2>Lista del día</h2><button class="btn" id="newDay">Empezar de nuevo</button></div>
 <div class="row"><select id="storeSelect"></select><button class="btn primary" id="addBase">Añadir lista base</button></div>
-<div class="formrow"><input id="dayName" type="text" placeholder="Producto"><select id="dayCategory"></select><select id="dayIcon"></select><input id="dayQty" type=number min=1 value=1 style="max-width:58px"><button class="btn" id="addDay">Añadir</button></div>
+<div class="formbox"><div class="formtitle">Añadir producto</div><div class="formrow"><input id="dayName" type="text" placeholder="Producto" aria-label="Producto" maxlength="60"><select id="dayCategory" aria-label="Categoría"></select><select id="dayIcon" aria-label="Icono"></select><input id="dayQty" type=number min=1 value=1 aria-label="Unidades" style="max-width:54px"><button class="btn" id="addDay">Añadir</button></div></div>
 <div id="dayList"></div></div></section>
-<section id="bases" class="hidden"><div class="panel"><h2>Listas base</h2><div class="row"><select id="baseStore"></select><button class="btn" id="addStore">+ Súper</button><button class="btn danger" id="deleteStore">Borrar</button></div><div class="muted" style="margin:9px 0">Los seis supermercados iniciales son fijos. En esta versión puedes editar las listas desde este iPhone.</div><div id="baseList"></div><div class="formrow"><input id="baseName" type=text placeholder="Nuevo producto"><select id="baseCategory"></select><select id="baseIcon"></select><input id="baseQty" type=number min=1 value=1 style="max-width:58px"><button class="btn" id="addBaseProduct">Añadir</button></div></div></section>
-<section id="prices" class="hidden"><div class="panel"><h2>Comparativa de precios</h2><div class="muted">Se completa con precios introducidos al registrar tickets. El precio más barato aparece en verde.</div><div class="pricegrid" id="priceTable" style="margin-top:10px"></div></div></section>
+<section id="bases" class="hidden"><div class="panel"><h2>Listas base</h2><div class="row"><select id="baseStore"></select><button class="btn" id="addStore">+ Súper</button><button class="btn danger" id="deleteStore">Borrar</button></div><div class="muted" style="margin:8px 0">Selecciona el supermercado para consultar y editar su lista base.</div><div class="formbox"><div class="formtitle">Añadir producto a esta lista base</div><div class="formrow"><input id="baseName" type=text placeholder="Nuevo producto" aria-label="Producto" maxlength="60"><select id="baseCategory" aria-label="Categoría"></select><select id="baseIcon" aria-label="Icono"></select><input id="baseQty" type=number min=1 value=1 aria-label="Unidades" style="max-width:54px"><button class="btn" id="addBaseProduct">Añadir</button></div></div><div id="baseList"></div></div></section>
+<section id="prices" class="hidden"><div class="panel"><h2>Comparativa de precios</h2><div class="price-note">Precios de tickets y manual.<br>En verde el + económico.</div><div class="pricegrid" id="priceTable" style="margin-top:10px"></div></div></section>
 <section id="tickets" class="hidden"><div class="panel"><h2>Tickets</h2><p class="muted">Primera versión: puedes adjuntar una foto del ticket para conservarla. El reconocimiento automático y la sincronización entre iPhones se añadirán en la siguiente fase.</p><label class="btn" for="ticketFile">📷 Añadir foto del ticket</label><input id="ticketFile" type=file accept="image/*" capture="environment" class="hidden"><div id="ticketList"></div></div></section>
-<footer>Versión inicial · Los datos se guardan en este navegador de este iPhone.</footer>
+<footer>Los datos se guardan en este navegador de este iPhone.</footer>
 </main>
 <script>
-const fixed=["Mercadona","Alcampo","Lidl","Ametller","Aldi","Otros"];
+const fixed=["Mercadona","Alcampo","Lidl","Ametller","Aldi","Carrefour","Otros"];
+const storeLogos={Mercadona:"🟢",Alcampo:"🔵",Lidl:"🟦",Ametller:"🟠",Aldi:"🔴",Carrefour:"🔷",Otros:"🛒"};
 const merc=[
 ["Fruta",["Plátano","Manzana","Kiwi","Lima"]],
 ["Verdura y hortalizas",["Patata","Cebolla","Ajo","Tomate","Cherry negros","Ensalada","Aguacate","Zanahoria","Calabacín"]],
@@ -59,43 +59,83 @@ const merc=[
 ];
 const unhealthy=["Olivas","Cerveza","Pan rallado","Panko","Cacahuetes","Pipas","Queso Gouda Curado","Queso fundir"];
 const cleaning=merc[11][1];
-const categories=["Fruta","Verdura","Refrigerados","Conservas","Bebidas","Frescos","Congelados","Pan","Frutos secos","Legumbres","Lácteos","Huevos","Carne","Peix","Desayuno","Limpieza","Higiene","Otros"];
-const iconOptions=[{v:"heart",t:"♥ Corazón"},{v:"alert",t:"⚠️ Alerta"},{v:"clean",t:"🧹 Limpieza"},{v:"other",t:"• Otros"}];
+const categories=["Fruta","Verdura","Refrigerados","Conservas","Bebidas","Frescos","Congelados","Pan","Frutos Secos","Legumbres","Lácteos","Huevos","Carn","Peix","Desayuno","Limpieza","Higiene","Otros"];
+const iconOptions=[{v:"heart",t:"💚 Corazón"},{v:"alert",t:"😈 Alerta"},{v:"clean",t:"🧹 Limpieza"},{v:"other",t:"• Otros"}];
 const iconFor=(name,group="")=>cleaning.includes(name)||/limpieza|higiene/i.test(group)?"clean":unhealthy.includes(name)?"alert":"heart";
-const iconHTML=k=>k==="clean"?"🧹":k==="alert"?"⚠️":k==="other"?"•":"♥";
-const categoryFor=(g)=>({"Fruta":"Fruta","Verdura y hortalizas":"Verdura","Refrigerados y bebidas":"Refrigerados","Congelados":"Congelados","Conservas y otros":"Conservas","Pan":"Pan","Frutos secos y semillas":"Frutos secos","Arroces y legumbres":"Legumbres","Quesos y lácteos":"Lácteos","Desayuno y otros":"Desayuno","Carnicería":"Carne","Limpieza e higiene":"Limpieza"}[g]||"Otros");
-const groupFor=c=>({"Fruta":"Fruta","Verdura":"Verdura y hortalizas","Refrigerados":"Refrigerados","Conservas":"Conservas y otros","Bebidas":"Bebidas","Frescos":"Frescos","Congelados":"Congelados","Pan":"Pan","Frutos secos":"Frutos secos y semillas","Legumbres":"Arroces y legumbres","Lácteos":"Quesos y lácteos","Huevos":"Desayuno y otros","Carne":"Carnicería","Peix":"Peix","Desayuno":"Desayuno y otros","Limpieza":"Limpieza e higiene","Higiene":"Limpieza e higiene","Otros":"Otros"}[c]||"Otros");
-function fillChoices(){for(const id of ["dayCategory","baseCategory"]){$(id).innerHTML=categories.map(c=>`<option>${c}</option>`).join("")}for(const id of ["dayIcon","baseIcon"]){$(id).innerHTML=iconOptions.map(o=>`<option value="${o.v}">${o.t}</option>`).join("")}}
+const iconHTML=k=>k==="clean"?"🧹":k==="alert"?"😈":k==="other"?"•":"💚";
+const iconClass=k=>"icon "+(k||"heart");
+const categoryFor=(g)=>categories.includes(g)?g:({"Fruta":"Fruta","Verdura y hortalizas":"Verdura","Refrigerados y bebidas":"Refrigerados","Congelados":"Congelados","Conservas y otros":"Conservas","Pan":"Pan","Frutos secos y semillas":"Frutos Secos","Arroces y legumbres":"Legumbres","Quesos y lácteos":"Lácteos","Desayuno y otros":"Desayuno","Carnicería":"Carn","Limpieza e higiene":"Limpieza"}[g]||"Otros");
+const groupFor=c=>c;
+function fillChoices(){for(const id of ["dayCategory","baseCategory"]){$(id).innerHTML=`<option value="" disabled selected>Categoría</option>`+categories.map(c=>`<option value="${c}">${c}</option>`).join("")}for(const id of ["dayIcon","baseIcon"]){$(id).innerHTML=iconOptions.map(o=>`<option value="${o.v}">${o.t}</option>`).join("")}}
 let data=JSON.parse(localStorage.getItem("miCompraV1")||"null");
-if(!data){data={stores:fixed.map(n=>({name:n,locked:true,groups:n==="Mercadona"?merc.map(([g,ps])=>({name:g,items:ps.map(p=>({name:p,qty:1,price:null,icon:iconFor(p,g)}))})):[]})),day:[],tickets:[]};}
-// Migración compatible con los datos que ya están guardados en el iPhone.
+const mercGroups=()=>{
+ const groups={}; const add=(cat,p)=>{(groups[cat]??=[]).push(p)};
+ merc.forEach(([g,ps])=>ps.forEach(p=>{
+  let cat=categoryFor(g);
+  if(g==="Refrigerados y bebidas")cat=["Cerveza","Vichy"].includes(p)?"Bebidas":"Refrigerados";
+  if(g==="Conservas y otros")cat=["Piña lata","Verdura bote","Pepinillos","Tomate lata","Atún","Caballa","Sardinas","Banderillas"].includes(p)?"Conservas":p==="Pasas"?"Frutos Secos":"Otros";
+  if(g==="Arroces y legumbres")cat=["Lentejas","Garbanzos","Judiones"].includes(p)?"Legumbres":"Otros";
+  if(g==="Desayuno y otros"&&p==="Huevos")cat="Huevos";
+  if(g==="Limpieza e higiene")cat=["Pasta de dientes","Cepillos de dientes","Gel ducha"].includes(p)?"Higiene":"Limpieza";
+  add(cat,{name:p,qty:1,price:null,icon:iconFor(p,g)});
+ }));
+ return Object.entries(groups).map(([name,items])=>({name,items}));
+};
+if(!data){data={stores:fixed.map(n=>({name:n,locked:true,groups:n==="Mercadona"?mercGroups():[]})),day:[],tickets:[]};}
+// Migración compatible con los datos guardados; Carrefour se incorpora como supermercado fijo.
+if(!data.stores.some(s=>s.name==="Carrefour")){let pos=data.stores.findIndex(s=>s.name==="Otros");data.stores.splice(pos<0?data.stores.length:pos,0,{name:"Carrefour",locked:true,groups:[]});}
+["Mercadona","Alcampo","Lidl","Ametller","Aldi","Carrefour","Otros"].forEach(n=>{let st=data.stores.find(s=>s.name===n);if(st)st.locked=true;});
 data.stores.forEach(st=>st.groups.forEach(g=>g.items.forEach(x=>{if(!x.icon)x.icon=iconFor(x.name,g.name);if(x.price===undefined)x.price=null;})));
+const mercStore=data.stores.find(s=>s.name==="Mercadona");
+if(mercStore){let normalized={};mercStore.groups.forEach(g=>g.items.forEach(x=>{let cat=categoryFor(g.name);if(g.name==="Refrigerados y bebidas")cat=["Cerveza","Vichy"].includes(x.name)?"Bebidas":"Refrigerados";if(g.name==="Conservas y otros")cat=["Piña lata","Verdura bote","Pepinillos","Tomate lata","Atún","Caballa","Sardinas","Banderillas"].includes(x.name)?"Conservas":x.name==="Pasas"?"Frutos Secos":"Otros";if(g.name==="Arroces y legumbres")cat=["Lentejas","Garbanzos","Judiones"].includes(x.name)?"Legumbres":"Otros";if(g.name==="Desayuno y otros"&&x.name==="Huevos")cat="Huevos";if(g.name==="Limpieza e higiene")cat=["Pasta de dientes","Cepillos de dientes","Gel ducha"].includes(x.name)?"Higiene":"Limpieza";(normalized[cat]??=[]).push(x)}));mercStore.groups=Object.entries(normalized).map(([name,items])=>({name,items}));}
 data.day.forEach(x=>{if(!x.icon)x.icon=iconFor(x.name,x.group||"");if(!x.category)x.category=categoryFor(x.group||"");});
-const save=()=>localStorage.setItem("miCompraV1",JSON.stringify(data));
+const save=()=>{localStorage.setItem("miCompraV1",JSON.stringify(data));let el=$("lastUpdated");if(el){let d=new Date(),wd=["Do","Lu","Ma","Mi","Ju","Vi","Sá"][d.getDay()];el.textContent=`Última actualización: ${wd} ${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")} - ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}h`;}};
 const $=id=>document.getElementById(id);
-function storesOptions(el){let old=el.value;el.innerHTML=data.stores.map((s,i)=>`<option value="${i}">${esc(s.name)}</option>`).join("");if(old!==""&&data.stores[+old])el.value=old}
+function storeLabel(n){return (storeLogos[n]||"🛒")+" "+n}
+function storesOptions(el){let old=el.value;el.innerHTML=data.stores.map((s,i)=>`<option value="${i}">${esc(storeLabel(s.name))}</option>`).join("");if(old!==""&&data.stores[+old])el.value=old;else if(data.stores.length)el.value="0"}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function flatBase(si){return data.stores[si].groups.flatMap(g=>g.items.map(x=>({...x,group:g.name,store:data.stores[si].name})))}
-function renderDay(){let html="";let by={};data.day.forEach((x,i)=>(by[x.store]??=[]).push({...x,i}));Object.entries(by).forEach(([s,items])=>{html+=`<div class="storehead">${esc(s)} <span class="muted">${items.length} productos</span></div>`;items.forEach(x=>{html+=`<div class="item"><span class="icon healthy">${iconHTML(x.icon||iconFor(x.name,x.group||""))}</span><span class="name">${esc(x.name)}<span class="tag">${esc(x.group||"Añadido manualmente")}</span></span><input class="qty" type=number min=1 value="${x.qty}" onchange="qtyDay(${x.i},this.value)"><button class=small onclick="moveDay(${x.i},-1)">↑</button><button class=small onclick="moveDay(${x.i},1)">↓</button><button class="small danger" onclick="removeDay(${x.i})">×</button></div>`})});$("dayList").innerHTML=html||'<div class="empty">Tu lista está vacía. Añade productos o incorpora una lista base.</div>'}
-function renderBase(){storesOptions($("baseStore"));let si=Number.isInteger(+$("baseStore").value)?+$("baseStore").value:0;let s=data.stores[si];$("baseList").innerHTML=s.groups.map((g,gi)=>`<div class=section>${esc(g.name)}</div>`+g.items.map((x,ii)=>`<div class=item><span class="icon healthy">${iconHTML(x.icon||iconFor(x.name,g.name))}</span><span class=name>${esc(x.name)}<span class=tag>${x.price==null||Number(x.price)<=0?"":Number(x.price).toFixed(2)+" €"}</span></span><input class=qty type=number min=1 value="${x.qty}" onchange="qtyBase(${si},${gi},${ii},this.value)"><button class=small onclick="moveBase(${si},${gi},${ii},-1)">↑</button><button class=small onclick="moveBase(${si},${gi},${ii},1)">↓</button><button class="small danger" onclick="deleteBase(${si},${gi},${ii})">×</button></div>`).join("")).join("")||'<div class=empty>Esta lista aún no tiene productos.</div>'}
-function renderPrices(){let names=[...new Set(data.stores.flatMap(s=>flatBase(data.stores.indexOf(s)).map(x=>x.name)))];let html='<table><thead><tr><th>Producto</th>'+data.stores.map(s=>`<th>${esc(s.name)}</th>`).join("")+'</tr></thead><tbody>';names.forEach(n=>{let vals=data.stores.map(s=>{let p=flatBase(data.stores.indexOf(s)).find(x=>x.name===n)?.price;return p==null||Number(p)<=0?null:Number(p)});let valid=vals.filter(v=>v!=null),min=valid.length?Math.min(...valid):null;html+=`<tr><td>${esc(n)}</td>`+vals.map(v=>`<td class="${v!=null&&v===min?'best':''}">${v==null?"—":v.toFixed(2)+" €"}</td>`).join("")+'</tr>'});$("priceTable").innerHTML=html+'</tbody></table>'}
+function flatBase(si){return data.stores[si].groups.flatMap(g=>g.items.map(x=>({...x,group:g.name,category:categoryFor(g.name),store:data.stores[si].name}))) }
+function shortName(n){let matches=String(n).match(/[aeiouáéíóúü]+/gi)||[];if(matches.length<=12)return n;let cut=0,count=0;for(let i=0;i<n.length;i++){if(/[aeiouáéíóúü]/i.test(n[i])&&!/[aeiouáéíóúü]/i.test(n[i-1]||"")){count++;if(count===12){cut=i+1;break;}}}return n.slice(0,cut).trim()+"…"}
+function renderDay(){let html="";let by={};data.day.forEach((x,i)=>(by[x.store]??=[]).push({...x,i}));Object.entries(by).forEach(([s,items])=>{html+=`<div class="storehead"><span>${esc(storeLabel(s))}</span><span class="muted">${items.length} productos</span></div>`;items.forEach(x=>{let price=x.price!=null&&Number(x.price)>0?Number(x.price).toFixed(2)+" €":"";html+=`<div class="item day-item"><span class="${iconClass(x.icon||iconFor(x.name,x.group||""))}">${iconHTML(x.icon||iconFor(x.name,x.group||""))}</span><span class="name" title="${esc(x.name)}">${esc(shortName(x.name))}<span class="tag">${esc(x.category||categoryFor(x.group||""))}${price?" · "+price:""}</span></span><input class="qty" type=number min=1 value="${x.qty}" onchange="qtyDay(${x.i},this.value)"><button class=small onclick="moveDay(${x.i},-1)">↑</button><button class=small onclick="moveDay(${x.i},1)">↓</button><button class="small danger" onclick="removeDay(${x.i})">×</button></div>`})});$("dayList").innerHTML=html||'<div class="empty">Tu lista está vacía. Añade productos o incorpora una lista base.</div>'}
+function renderBase(){storesOptions($("baseStore"));let si=Number.isInteger(+$ ("baseStore").value)?+$ ("baseStore").value:0;let s=data.stores[si];$("baseList").innerHTML=s.groups.map((g,gi)=>`<div class=section>${esc(categoryFor(g.name))}</div>`+g.items.map((x,ii)=>`<div class=item><span class="${iconClass(x.icon||iconFor(x.name,g.name))}">${iconHTML(x.icon||iconFor(x.name,g.name))}</span><span class=name title="${esc(x.name)}">${esc(shortName(x.name))}<span class=tag>${x.price==null||Number(x.price)<=0?"":Number(x.price).toFixed(2)+" €"}</span></span><input class=qty type=number min=1 value="${x.qty}" onchange="qtyBase(${si},${gi},${ii},this.value)"><button class=small onclick="moveBase(${si},${gi},${ii},-1)">↑</button><button class=small onclick="moveBase(${si},${gi},${ii},1)">↓</button><button class="small danger" onclick="deleteBase(${si},${gi},${ii})">×</button></div>`).join("")).join("")||'<div class=empty>Esta lista aún no tiene productos.</div>'}
+function renderPrices(){
+ let all=data.stores.flatMap((s,si)=>flatBase(si));
+ let names=[...new Set(all.map(x=>x.name))], byCat={};
+ names.forEach(n=>{let x=all.find(y=>y.name===n);let c=x?.category||"Otros";(byCat[c]??=[]).push(n)});
+ let html='<table><thead><tr><th>Producto</th>'+data.stores.map(s=>`<th><span class="store-logo">${storeLogos[s.name]||"🛒"}</span>${esc(s.name)}</th>`).join("")+'</tr></thead><tbody>';
+ Object.entries(byCat).forEach(([cat,ns])=>{
+  html+=`<tr><td colspan="${data.stores.length+1}" style="text-align:left;background:#e9edf0;font-weight:750;position:static">${esc(cat)}</td></tr>`;
+  ns.forEach(n=>{
+   let vals=data.stores.map(s=>{let p=flatBase(data.stores.indexOf(s)).find(x=>x.name===n)?.price;return p==null||Number(p)<=0?null:Number(p)});
+   let valid=vals.filter(v=>v!=null),min=valid.length?Math.min(...valid):null;
+   html+=`<tr><td title="${esc(n)}">${esc(shortName(n))}</td>`;
+   vals.forEach((v,si)=>{
+    let value=v==null?"":v.toFixed(2), exists=data.stores[si].groups.some(g=>g.items.some(x=>x.name===n));
+    html+=`<td class="${v!=null&&v===min?'best':''}"><input type="number" min="0" step="0.01" inputmode="decimal" aria-label="Precio ${esc(n)} ${esc(data.stores[si].name)}" placeholder="${exists?'—':'·'}" value="${value}" ${exists?'':'disabled'} onchange="setPrice(${si},'${encodeURIComponent(n)}',this.value)"></td>`;
+   });
+   html+='</tr>';
+  });
+ });
+ $("priceTable").innerHTML=html+'</tbody></table>';
+}
+window.setPrice=(si,n,v)=>{n=decodeURIComponent(n);let item=data.stores[si].groups.flatMap(g=>g.items).find(x=>x.name===n);if(!item)return;item.price=v===""?null:Math.max(0,Number(v)||0);renderPrices();save()};
 function renderTickets(){$("ticketList").innerHTML=data.tickets.map(t=>`<div class=item>🧾 <span class=name>${esc(t.name)}</span><button class=small danger onclick="delTicket(${t.id})">×</button></div>`).join("")}
 function render(){storesOptions($("storeSelect"));renderDay();renderBase();renderPrices();renderTickets();save()}
 window.qtyDay=(i,v)=>{data.day[i].qty=Math.max(1,+v||1);save()};
 window.removeDay=i=>{data.day.splice(i,1);render()};
 window.moveDay=(i,d)=>{let j=i+d;if(j>=0&&j<data.day.length){[data.day[i],data.day[j]]=[data.day[j],data.day[i]];render()}};
 window.qtyBase=(s,g,i,v)=>{data.stores[s].groups[g].items[i].qty=Math.max(1,+v||1);render()};
-window.moveBase=(s,g,i,d)=>{let a=data.stores[s].groups[g].items,j=i+d;if(j>=0&&j<a.length){[a[i],a[j]]=[a[j],a[i]];render()}};
+window.moveBase=(s,g,i,d)=>{let groups=data.stores[s].groups,refs=[];groups.forEach((gr,gi)=>gr.items.forEach((item,ii)=>refs.push({gi,ii,item})));let pos=refs.findIndex(r=>r.gi===g&&r.ii===i),to=pos+d;if(pos<0||to<0||to>=refs.length)return;let a=refs[pos],b=refs[to];groups[a.gi].items[a.ii]=b.item;groups[b.gi].items[b.ii]=a.item;render()};
 window.deleteBase=(s,g,i)=>{if(confirm("¿Eliminar este producto de la lista base?")){data.stores[s].groups[g].items.splice(i,1);render()}};
 window.delTicket=id=>{data.tickets=data.tickets.filter(t=>t.id!==id);render()};
 $("tabs").addEventListener("click",e=>{let b=e.target.closest("button[data-tab]");if(!b)return;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));["day","bases","prices","tickets"].forEach(x=>$(x).classList.toggle("hidden",x!==b.dataset.tab));});
 $("baseStore").onchange=renderBase;
-$("addBase").onclick=()=>{let si=+$("storeSelect").value;let s=data.stores[si];let all=flatBase(si);let preview=all.map(x=>x.name).join("\n");if(!all.length){alert("Esta lista base está vacía.");return}if(!confirm("Se añadirán "+all.length+" productos de "+s.name+".\n\nPuedes quitarlos después de incorporarlos.\n\n¿Continuar?"))return;all.forEach(x=>data.day.push({name:x.name,qty:x.qty,store:s.name,group:x.group,category:categoryFor(x.group),icon:x.icon||iconFor(x.name,x.group)}));render()};
-$("addDay").onclick=()=>{let n=$("dayName").value.trim();if(!n)return;let si=+$("storeSelect").value;data.day.push({name:n,qty:Math.max(1,+$("dayQty").value||1),store:data.stores[si].name,group:groupFor($("dayCategory").value),category:$("dayCategory").value,icon:$("dayIcon").value});$("dayName").value="";render()};
+$("addBase").onclick=()=>{let si=+$("storeSelect").value;let s=data.stores[si];let all=flatBase(si);let preview=all.map(x=>x.name).join("\n");if(!all.length){alert("Esta lista base está vacía.");return}if(!confirm("Se añadirán "+all.length+" productos de "+s.name+".\n\nPuedes quitarlos después de incorporarlos.\n\n¿Continuar?"))return;all.forEach(x=>data.day.push({name:x.name,qty:x.qty,price:x.price,store:s.name,group:x.group,category:categoryFor(x.group),icon:x.icon||iconFor(x.name,x.group)}));render()};
+$("addDay").onclick=()=>{let n=$("dayName").value.trim();if(!n)return;let si=+$("storeSelect").value;let cat=$("dayCategory").value||"Otros";let existing=flatBase(si).find(x=>x.name.toLowerCase()===n.toLowerCase());data.day.push({name:n,qty:Math.max(1,+$("dayQty").value||1),price:existing?.price??null,store:data.stores[si].name,group:groupFor(cat),category:cat,icon:$("dayIcon").value||"heart"});$("dayName").value="";render()};
 $("newDay").onclick=()=>{if(confirm("¿Eliminar toda la Lista del día y empezar de nuevo?")){data.day=[];render()}};
-$("addBaseProduct").onclick=()=>{let n=$("baseName").value.trim();if(!n)return;let si=+$("baseStore").value;let s=data.stores[si];if(!s.groups.length)s.groups.push({name:"Otros",items:[]});let cat=$("baseCategory").value,group=groupFor(cat),g=s.groups.find(z=>z.name===group);if(!g){g={name:group,items:[]};s.groups.push(g)}g.items.push({name:n,qty:Math.max(1,+$("baseQty").value||1),price:null,icon:$("baseIcon").value});$("baseName").value="";render()};
+$("addBaseProduct").onclick=()=>{let n=$("baseName").value.trim();if(!n)return;let si=+$("baseStore").value;let s=data.stores[si];if(!s.groups.length)s.groups.push({name:"Otros",items:[]});let cat=$("baseCategory").value||"Otros",group=groupFor(cat),g=s.groups.find(z=>z.name===group);if(!g){g={name:group,items:[]};s.groups.push(g)}g.items.push({name:n,qty:Math.max(1,+$("baseQty").value||1),price:null,icon:$("baseIcon").value});$("baseName").value="";render()};
 $("addStore").onclick=()=>{let n=prompt("Nombre del nuevo supermercado:");if(!n||data.stores.some(s=>s.name.toLowerCase()===n.trim().toLowerCase()))return;data.stores.push({name:n.trim(),locked:false,groups:[{name:"Otros",items:[]}]});$("baseStore").value=data.stores.length-1;$("storeSelect").value=data.stores.length-1;render()};
-$("deleteStore").onclick=()=>{let si=+$("baseStore").value,st=data.stores[si];if(!st||st.locked){alert("Los seis supermercados iniciales no se pueden borrar.");return}if(!confirm("¿Borrar el supermercado "+st.name+" y su lista base?"))return;data.stores.splice(si,1);data.day=data.day.filter(x=>x.store!==st.name);$("baseStore").value="0";$("storeSelect").value="0";render()};
+$("deleteStore").onclick=()=>{let si=+$("baseStore").value,st=data.stores[si];if(!st||st.locked){alert("Los supermercados base no se pueden borrar.");return}if(!confirm("¿Borrar el supermercado "+st.name+" y su lista base?"))return;data.stores.splice(si,1);data.day=data.day.filter(x=>x.store!==st.name);$("baseStore").value="0";$("storeSelect").value="0";render()};
 $("ticketFile").onchange=e=>{let f=e.target.files[0];if(!f)return;data.tickets.push({id:Date.now(),name:f.name+" (foto seleccionada)"});render();alert("Ticket añadido a la lista de archivos pendientes. El reconocimiento de precios se incorporará en una siguiente versión.")};
 fillChoices();render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");</script></body></html>
