@@ -1,9 +1,0 @@
-{
-  "name": "Mi Compra",
-  "short_name": "Mi Compra",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#f7f8fa",
-  "theme_color": "#ffffff",
-  "icons": []
-}
